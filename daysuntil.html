@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tagezähler</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #fff;
+    color: #111;
+    text-align: center;
+  }
+  h1 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+  }
+  input[type="date"] {
+    font-size: 1.5rem;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+  }
+  #result {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <h1>Tage bis zum Datum</h1>
+  <input type="date" id="dateInput" onchange="calculateDays()">
+  <div id="result"></div>
+
+<script>
+function calculateDays() {
+  const input = document.getElementById('dateInput').value;
+  if (!input) {
+    document.getElementById('result').innerText = '';
+    return;
+  }
+  const today = new Date();
+  const target = new Date(input);
+  const diffTime = target - today;
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) {
+    document.getElementById('result').innerText = "Datum liegt in der Vergangenheit";
+  } else if (diffDays === 0) {
+    document.getElementById('result').innerText = "Heute ist der Tag!";
+  } else {
+    document.getElementById('result').innerText = `Noch ${diffDays} Tag(e)`;
+  }
+}
+</script>
+</body>
+</html>
